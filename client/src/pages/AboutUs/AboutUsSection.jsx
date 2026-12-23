@@ -74,7 +74,7 @@ const BackgroundRibbons = () => (
   >
     <defs>
       <linearGradient id="topLeftEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#167A43" stopOpacity="0.85" />
+        <stop offset="0%" stopColor="#011b0c" stopOpacity="0.85" />
         <stop offset="55%" stopColor="#08361E" stopOpacity="0.55" />
         <stop offset="100%" stopColor="#02150D" stopOpacity="0" />
       </linearGradient>
@@ -87,7 +87,7 @@ const BackgroundRibbons = () => (
       </linearGradient>
 
       <linearGradient id="rightRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#0B3E23" stopOpacity="0.15" />
+        <stop offset="0%" stopColor="#02160b" stopOpacity="0.15" />
         <stop offset="55%" stopColor="#F2A918" stopOpacity="0.55" />
         <stop offset="100%" stopColor="#02150D" stopOpacity="0" />
       </linearGradient>
