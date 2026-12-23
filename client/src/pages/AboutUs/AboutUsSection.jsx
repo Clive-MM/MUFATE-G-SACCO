@@ -8,7 +8,6 @@ import {
 import InfoIcon from '@mui/icons-material/Info';
 import FlagIcon from '@mui/icons-material/Flag';
 import VisibilityIcon from '@mui/icons-material/Visibility';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { motion } from 'framer-motion';
 
 // =============================================
@@ -17,12 +16,15 @@ import { motion } from 'framer-motion';
 
 const BRAND = {
   gold: '#F2A918',
-  goldBright: '#FFD35A',
+  goldBright: '#FFE37A',
   goldDeep: '#B57206',
+  brown: '#4A2B07',
+  brownDark: '#231303',
   dark: '#02150D',
   emerald: '#02110a',
-  light: '#F5F6F5',
-  muted: 'rgba(245, 246, 245, 0.86)',
+  emeraldMid: '#0A3B22',
+  light: '#F7F6F0',
+  muted: 'rgba(247, 246, 240, 0.88)',
 };
 
 // =============================================
@@ -158,7 +160,7 @@ const BackgroundRibbons = () => (
 );
 
 // =============================================
-// CARD BOTTOM WAVE SVG (MATCHING MOCKUP)
+// CARD BOTTOM WAVE SVG (GOLD, YELLOW & BROWN)
 // =============================================
 
 const CardBottomWave = ({ uid }) => (
@@ -173,50 +175,50 @@ const CardBottomWave = ({ uid }) => (
       right: 0,
       bottom: 0,
       width: '100%',
-      height: { xs: 68, md: 78 },
+      height: { xs: 64, md: 76 },
       pointerEvents: 'none',
       zIndex: 1,
     }}
   >
     <defs>
-      <linearGradient id={`waveGoldMain-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stopColor="#9B5E05" stopOpacity="0.85" />
-        <stop offset="28%" stopColor="#FFD86B" stopOpacity="0.98" />
-        <stop offset="68%" stopColor="#D68B0B" stopOpacity="0.88" />
-        <stop offset="100%" stopColor="#6D4103" stopOpacity="0.35" />
+      <linearGradient id={`waveGoldBrown-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#3B2105" stopOpacity="0.92" />
+        <stop offset="32%" stopColor="#FFE680" stopOpacity="0.98" />
+        <stop offset="68%" stopColor="#E69A10" stopOpacity="0.92" />
+        <stop offset="100%" stopColor="#4E2B06" stopOpacity="0.65" />
       </linearGradient>
 
-      <linearGradient id={`waveGoldSub-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stopColor="#F2A918" stopOpacity="0.1" />
-        <stop offset="55%" stopColor="#FFE184" stopOpacity="0.7" />
-        <stop offset="100%" stopColor="#F2A918" stopOpacity="0.15" />
+      <linearGradient id={`waveYellowSub-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#FFF0A8" stopOpacity="0.18" />
+        <stop offset="55%" stopColor="#FFF2B2" stopOpacity="0.72" />
+        <stop offset="100%" stopColor="#8A5208" stopOpacity="0.25" />
       </linearGradient>
 
-      <radialGradient id={`bottomSpark-${uid}`} cx="52%" cy="98%" r="48%">
-        <stop offset="0%" stopColor="#FFF0B3" stopOpacity="0.95" />
-        <stop offset="45%" stopColor="#F2A918" stopOpacity="0.35" />
-        <stop offset="100%" stopColor="#F2A918" stopOpacity="0" />
+      <radialGradient id={`bottomSpark-${uid}`} cx="50%" cy="98%" r="52%">
+        <stop offset="0%" stopColor="#FFF7CC" stopOpacity="0.95" />
+        <stop offset="48%" stopColor="#F2A918" stopOpacity="0.38" />
+        <stop offset="100%" stopColor="#3B2105" stopOpacity="0" />
       </radialGradient>
     </defs>
 
-    {/* Secondary thin wave */}
+    {/* Secondary luminous yellow wave */}
     <path
-      d="M0 58 C105 88 225 46 420 82 L420 96 L0 96 Z"
-      fill={`url(#waveGoldSub-${uid})`}
+      d="M0 56 C105 88 225 46 420 82 L420 96 L0 96 Z"
+      fill={`url(#waveYellowSub-${uid})`}
     />
 
-    {/* Main sweeping gold wave */}
+    {/* Main sweeping gold-yellow-brown wave */}
     <path
       d="M0 44 C82 96 196 86 305 56 C355 42 392 48 420 62 L420 96 L0 96 Z"
-      fill={`url(#waveGoldMain-${uid})`}
+      fill={`url(#waveGoldBrown-${uid})`}
     />
 
-    {/* Bottom rim highlight */}
+    {/* Bottom shiny rim */}
     <ellipse
       cx="220"
       cy="95"
-      rx="165"
-      ry="10"
+      rx="175"
+      ry="11"
       fill={`url(#bottomSpark-${uid})`}
     />
   </Box>
@@ -273,7 +275,7 @@ const AboutUsSection = ({ onCardClick }) => {
               py: 0.75,
               borderRadius: '999px',
               bgcolor: 'rgba(6, 28, 17, 0.85)',
-              border: `1.5px solid rgba(242, 169, 24, 0.85)`,
+              border: '1.5px solid rgba(242, 169, 24, 0.85)',
               boxShadow: '0 0 18px rgba(242, 169, 24, 0.16)',
             }}
           >
@@ -300,7 +302,7 @@ const AboutUsSection = ({ onCardClick }) => {
             </Typography>
           </Box>
 
-          {/* MAIN TITLE */}
+          {/* MAIN TITLE (UNDERLINE REMOVED) */}
           <Typography
             component="h2"
             sx={{
@@ -316,18 +318,6 @@ const AboutUsSection = ({ onCardClick }) => {
             Who We Are
           </Typography>
 
-          {/* GOLD BAR DIVIDER */}
-          <Box
-            sx={{
-              width: { xs: 84, md: 108 },
-              height: 5,
-              borderRadius: 999,
-              background: 'linear-gradient(90deg, #D58B0B 0%, #FFD35A 50%, #D58B0B 100%)',
-              boxShadow: '0 0 16px rgba(242, 169, 24, 0.45)',
-              mt: 0.4,
-            }}
-          />
-
           {/* SUBTITLE */}
           <Typography
             sx={{
@@ -338,7 +328,7 @@ const AboutUsSection = ({ onCardClick }) => {
               fontWeight: 400,
               fontSize: { xs: '0.92rem', sm: '1.05rem', md: '1.14rem' },
               lineHeight: 1.55,
-              pt: 0.8,
+              pt: 0.4,
             }}
           >
             Building financial prosperity through trust, innovation and member
@@ -393,51 +383,64 @@ const AboutUsSection = ({ onCardClick }) => {
                   sx={{
                     position: 'relative',
                     height: '100%',
-                    minHeight: { xs: 340, md: 410 },
+                    minHeight: { xs: 330, md: 395 },
                     display: 'flex',
                     flexDirection: 'column',
                     p: { xs: 3, sm: 3.4, md: 3.6 },
-                    pb: { xs: 8.5, md: 9.5 },
+                    pb: { xs: 7.5, md: 8.5 },
                     borderRadius: '26px',
                     overflow: 'hidden',
                     cursor: onCardClick ? 'pointer' : 'default',
 
-                    // Deep emerald glass body
+                    // Dark green base layered with luminous gold, yellow & brown gradients
                     background: `
+                      radial-gradient(
+                        120% 85% at 85% 8%,
+                        rgba(255, 227, 122, 0.34) 0%,
+                        rgba(242, 169, 24, 0.22) 38%,
+                        transparent 72%
+                      ),
+                      radial-gradient(
+                        95% 75% at 15% 92%,
+                        rgba(110, 62, 10, 0.58) 0%,
+                        rgba(52, 29, 5, 0.42) 48%,
+                        transparent 78%
+                      ),
                       linear-gradient(
-                        160deg,
-                        rgba(24, 96, 56, 0.34) 0%,
-                        rgba(7, 36, 21, 0.72) 48%,
-                        rgba(3, 18, 11, 0.92) 100%
+                        158deg,
+                        rgba(7, 46, 26, 0.92) 0%,
+                        rgba(14, 62, 34, 0.78) 38%,
+                        rgba(96, 58, 12, 0.66) 76%,
+                        rgba(34, 19, 4, 0.95) 100%
                       )
                     `,
                     backdropFilter: 'blur(16px)',
                     WebkitBackdropFilter: 'blur(16px)',
 
-                    // Glowing gold outer rim
-                    border: '1.5px solid rgba(242, 169, 24, 0.72)',
+                    // Glowing gold-yellow outer rim
+                    border: '1.5px solid rgba(255, 217, 94, 0.85)',
                     boxShadow: `
-                      0 18px 42px rgba(0, 0, 0, 0.55),
-                      0 0 22px rgba(242, 169, 24, 0.16),
-                      inset 0 0 0 1px rgba(255, 224, 130, 0.25),
-                      inset 0 1px 18px rgba(255, 255, 255, 0.12)
+                      0 18px 42px rgba(0, 0, 0, 0.58),
+                      0 0 26px rgba(242, 169, 24, 0.22),
+                      inset 0 0 0 1px rgba(255, 241, 179, 0.32),
+                      inset 0 1px 20px rgba(255, 236, 153, 0.2)
                     `,
                     transition: 'transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease',
 
-                    // Subtle diagonal glass sheen
+                    // Diagonal shiny gold/yellow glass reflection
                     '&::before': {
                       content: '""',
                       position: 'absolute',
-                      top: '-18%',
-                      left: '-22%',
-                      width: '125%',
-                      height: '62%',
+                      top: '-22%',
+                      left: '-24%',
+                      width: '135%',
+                      height: '66%',
                       transform: 'rotate(-16deg)',
                       background: `
                         linear-gradient(
                           180deg,
-                          rgba(255, 255, 255, 0.14) 0%,
-                          rgba(255, 255, 255, 0.03) 60%,
+                          rgba(255, 246, 196, 0.28) 0%,
+                          rgba(242, 169, 24, 0.08) 55%,
                           transparent 100%
                         )
                       `,
@@ -445,17 +448,17 @@ const AboutUsSection = ({ onCardClick }) => {
                       zIndex: 0,
                     },
 
-                    // Top-left glass specular glint (matching mockup)
+                    // Top-left specular glint
                     '&::after': {
                       content: '""',
                       position: 'absolute',
                       top: 10,
                       left: 12,
-                      width: 44,
-                      height: 14,
+                      width: 48,
+                      height: 15,
                       borderRadius: '999px',
                       transform: 'rotate(-36deg)',
-                      background: 'linear-gradient(90deg, rgba(255,255,255,0.75), rgba(255,255,255,0.05))',
+                      background: 'linear-gradient(90deg, rgba(255,250,220,0.9), rgba(255,227,122,0.08))',
                       filter: 'blur(0.6px)',
                       pointerEvents: 'none',
                       zIndex: 2,
@@ -465,15 +468,10 @@ const AboutUsSection = ({ onCardClick }) => {
                       transform: 'translateY(-6px)',
                       borderColor: BRAND.goldBright,
                       boxShadow: `
-                        0 24px 52px rgba(0, 0, 0, 0.65),
-                        0 0 30px rgba(242, 169, 24, 0.28),
-                        inset 0 0 0 1px rgba(255, 224, 130, 0.4)
+                        0 24px 54px rgba(0, 0, 0, 0.68),
+                        0 0 34px rgba(255, 217, 94, 0.35),
+                        inset 0 0 0 1px rgba(255, 247, 204, 0.5)
                       `,
-                      '& .card-arrow-btn': {
-                        bgcolor: BRAND.gold,
-                        color: BRAND.dark,
-                        boxShadow: '0 0 14px rgba(242, 169, 24, 0.55)',
-                      },
                     },
                   }}
                 >
@@ -498,24 +496,25 @@ const AboutUsSection = ({ onCardClick }) => {
                         justifyContent: 'center',
                         background: `
                           linear-gradient(
-                            160deg,
-                            rgba(242, 169, 24, 0.22) 0%,
-                            rgba(5, 26, 15, 0.88) 100%
+                            155deg,
+                            rgba(255, 232, 138, 0.34) 0%,
+                            rgba(161, 102, 12, 0.42) 52%,
+                            rgba(8, 38, 22, 0.92) 100%
                           )
                         `,
-                        border: '1.5px solid rgba(242, 169, 24, 0.85)',
+                        border: '1.5px solid rgba(255, 224, 115, 0.92)',
                         boxShadow: `
-                          0 0 18px rgba(242, 169, 24, 0.22),
-                          inset 0 1px 6px rgba(255, 224, 130, 0.25)
+                          0 0 20px rgba(242, 169, 24, 0.28),
+                          inset 0 1px 8px rgba(255, 248, 214, 0.42)
                         `,
                         mb: 3,
                       }}
                     >
                       <Icon
                         sx={{
-                          color: BRAND.gold,
+                          color: BRAND.goldBright,
                           fontSize: '2.35rem',
-                          filter: 'drop-shadow(0 0 6px rgba(242, 169, 24, 0.35))',
+                          filter: 'drop-shadow(0 0 8px rgba(255, 224, 115, 0.45))',
                         }}
                       />
                     </Box>
@@ -524,7 +523,9 @@ const AboutUsSection = ({ onCardClick }) => {
                     <Typography
                       component="h3"
                       sx={{
-                        color: BRAND.gold,
+                        background: 'linear-gradient(90deg, #FFE885 0%, #F2A918 58%, #FFD257 100%)',
+                        WebkitBackgroundClip: 'text',
+                        WebkitTextFillColor: 'transparent',
                         fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
                         fontWeight: 900,
                         fontSize: { xs: '1.25rem', md: '1.42rem' },
@@ -543,7 +544,8 @@ const AboutUsSection = ({ onCardClick }) => {
                         fontSize: { xs: '0.94rem', md: '1rem' },
                         lineHeight: 1.62,
                         fontWeight: 400,
-                        opacity: 0.94,
+                        opacity: 0.96,
+                        textShadow: '0 1px 10px rgba(0, 0, 0, 0.45)',
                       }}
                     >
                       {item.content}
@@ -552,31 +554,6 @@ const AboutUsSection = ({ onCardClick }) => {
 
                   {/* BOTTOM WAVE */}
                   <CardBottomWave uid={item.id} />
-
-                  {/* BOTTOM-RIGHT CIRCULAR ARROW */}
-                  <Box
-                    className="card-arrow-btn"
-                    aria-hidden="true"
-                    sx={{
-                      position: 'absolute',
-                      right: { xs: 20, md: 24 },
-                      bottom: { xs: 18, md: 22 },
-                      zIndex: 3,
-                      width: 38,
-                      height: 38,
-                      borderRadius: '50%',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      bgcolor: 'rgba(2, 19, 11, 0.55)',
-                      border: `2px solid ${BRAND.gold}`,
-                      color: BRAND.gold,
-                      boxShadow: '0 0 12px rgba(242, 169, 24, 0.25)',
-                      transition: 'all 0.25s ease',
-                    }}
-                  >
-                    <ArrowForwardIcon sx={{ fontSize: '1.25rem', strokeWidth: 1.2 }} />
-                  </Box>
                 </Box>
               </motion.div>
             );
