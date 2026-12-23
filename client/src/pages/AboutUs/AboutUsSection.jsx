@@ -425,22 +425,6 @@ const AboutUsSection = ({ onCardClick }) => {
                     zIndex: 0,
                   },
 
-                  // Top-left specular glint
-                  '&::after': {
-                    content: '""',
-                    position: 'absolute',
-                    top: 10,
-                    left: 12,
-                    width: 48,
-                    height: 15,
-                    borderRadius: '999px',
-                    transform: 'rotate(-36deg)',
-                    background: 'linear-gradient(90deg, rgba(220,224,196,0.82), rgba(155,163,126,0.06))',
-                    filter: 'blur(0.6px)',
-                    pointerEvents: 'none',
-                    zIndex: 2,
-                  },
-
                   '&:hover': {
                     transform: 'translateY(-6px)',
                     borderColor: BRAND.goldBright,
