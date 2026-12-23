@@ -20,7 +20,7 @@ const BRAND = {
   goldBright: '#FFD35A',
   goldDeep: '#B57206',
   dark: '#02150D',
-  emerald: '#0B3B22',
+  emerald: '#02110a',
   light: '#F5F6F5',
   muted: 'rgba(245, 246, 245, 0.86)',
 };
