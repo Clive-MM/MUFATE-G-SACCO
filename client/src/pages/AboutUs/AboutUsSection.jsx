@@ -5,9 +5,6 @@ import {
   Container,
   Stack,
 } from '@mui/material';
-import InfoIcon from '@mui/icons-material/Info';
-import FlagIcon from '@mui/icons-material/Flag';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import { motion } from 'framer-motion';
 
 // =============================================
@@ -18,11 +15,10 @@ const BRAND = {
   gold: '#F2A918',
   goldBright: '#FFE37A',
   goldDeep: '#B57206',
-  brown: '#4A2B07',
-  brownDark: '#231303',
   dark: '#02150D',
-  emerald: '#02110a',
-  emeraldMid: '#0A3B22',
+  cardBg: '#020D07',
+  cardOlive: '#3D4D2B',
+  cardGloss: '#9BA37E',
   light: '#F7F6F0',
   muted: 'rgba(247, 246, 240, 0.88)',
 };
@@ -34,21 +30,18 @@ const BRAND = {
 const sections = [
   {
     id: 'who-we-are',
-    icon: InfoIcon,
     title: 'WHO WE ARE',
     content:
       "Golden Generation DT Sacco, formerly Mufate ‘G’ Sacco, is a progressive and member-driven financial cooperative founded in 1987. We have rebranded from MUFATE G Sacco to expand, modernize and serve more members.",
   },
   {
     id: 'our-mission',
-    icon: FlagIcon,
     title: 'OUR MISSION',
     content:
       'To empower our customers economically through mobilization of resources and provision of quality, diversified and competitive financial solutions.',
   },
   {
     id: 'our-vision',
-    icon: VisibilityIcon,
     title: 'OUR VISION',
     content:
       'To be a leading financial service provider nationally.',
@@ -201,19 +194,16 @@ const CardBottomWave = ({ uid }) => (
       </radialGradient>
     </defs>
 
-    {/* Secondary luminous yellow wave */}
     <path
       d="M0 56 C105 88 225 46 420 82 L420 96 L0 96 Z"
       fill={`url(#waveYellowSub-${uid})`}
     />
 
-    {/* Main sweeping gold-yellow-brown wave */}
     <path
       d="M0 44 C82 96 196 86 305 56 C355 42 392 48 420 62 L420 96 L0 96 Z"
       fill={`url(#waveGoldBrown-${uid})`}
     />
 
-    {/* Bottom shiny rim */}
     <ellipse
       cx="220"
       cy="95"
@@ -265,7 +255,6 @@ const AboutUsSection = ({ onCardClick }) => {
           spacing={1.4}
           sx={{ mb: { xs: 5, md: 6.5 } }}
         >
-          {/* BRAND PILL BADGE */}
           <Box
             sx={{
               display: 'inline-flex',
@@ -302,7 +291,6 @@ const AboutUsSection = ({ onCardClick }) => {
             </Typography>
           </Box>
 
-          {/* MAIN TITLE (UNDERLINE REMOVED) */}
           <Typography
             component="h2"
             sx={{
@@ -318,7 +306,6 @@ const AboutUsSection = ({ onCardClick }) => {
             Who We Are
           </Typography>
 
-          {/* SUBTITLE */}
           <Typography
             sx={{
               maxWidth: 640,
@@ -337,7 +324,7 @@ const AboutUsSection = ({ onCardClick }) => {
         </Stack>
 
         {/* =====================================
-            THREE GLASSMORPHISM CARDS
+            THREE GLASSMORPHISM CARDS (NO ICONS)
         ===================================== */}
         <Box
           sx={{
@@ -350,214 +337,166 @@ const AboutUsSection = ({ onCardClick }) => {
             alignItems: 'stretch',
           }}
         >
-          {sections.map((item, index) => {
-            const Icon = item.icon;
-
-            return (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.1,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                style={{ height: '100%' }}
-              >
-                <Box
-                  role={onCardClick ? 'button' : undefined}
-                  tabIndex={onCardClick ? 0 : undefined}
-                  onClick={onCardClick ? () => onCardClick(item) : undefined}
-                  onKeyDown={
-                    onCardClick
-                      ? (e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            onCardClick(item);
-                          }
+          {sections.map((item, index) => (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.6,
+                delay: index * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              style={{ height: '100%' }}
+            >
+              <Box
+                role={onCardClick ? 'button' : undefined}
+                tabIndex={onCardClick ? 0 : undefined}
+                onClick={onCardClick ? () => onCardClick(item) : undefined}
+                onKeyDown={
+                  onCardClick
+                    ? (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onCardClick(item);
                         }
-                      : undefined
-                  }
-                  sx={{
-                    position: 'relative',
-                    height: '100%',
-                    minHeight: { xs: 330, md: 395 },
-                    display: 'flex',
-                    flexDirection: 'column',
-                    p: { xs: 3, sm: 3.4, md: 3.6 },
-                    pb: { xs: 7.5, md: 8.5 },
-                    borderRadius: '26px',
-                    overflow: 'hidden',
-                    cursor: onCardClick ? 'pointer' : 'default',
+                      }
+                    : undefined
+                }
+                sx={{
+                  position: 'relative',
+                  height: '100%',
+                  minHeight: { xs: 300, md: 350 },
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  p: { xs: 3.2, sm: 3.6, md: 4 },
+                  pb: { xs: 7.5, md: 8.5 },
+                  borderRadius: '26px',
+                  overflow: 'hidden',
+                  cursor: onCardClick ? 'pointer' : 'default',
 
-                    // Dark green base layered with luminous gold, yellow & brown gradients
+                  // Sampled dark forest-green & muted olive-gold glass surface
+                  background: `
+                    radial-gradient(
+                      115% 80% at 78% 12%,
+                      rgba(155, 163, 126, 0.24) 0%,
+                      rgba(61, 77, 43, 0.42) 44%,
+                      transparent 74%
+                    ),
+                    linear-gradient(
+                      160deg,
+                      rgba(14, 34, 21, 0.96) 0%,
+                      rgba(8, 25, 15, 0.95) 52%,
+                      rgba(2, 13, 7, 0.98) 100%
+                    )
+                  `,
+                  backdropFilter: 'blur(16px)',
+                  WebkitBackdropFilter: 'blur(16px)',
+
+                  border: '1.5px solid rgba(212, 179, 92, 0.72)',
+                  boxShadow: `
+                    0 18px 42px rgba(0, 0, 0, 0.62),
+                    0 0 22px rgba(155, 163, 126, 0.16),
+                    inset 0 0 0 1px rgba(155, 163, 126, 0.24),
+                    inset 0 1px 18px rgba(255, 248, 214, 0.12)
+                  `,
+                  transition: 'transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease',
+
+                  // Diagonal glass sheen matching sampled highlight
+                  '&::before': {
+                    content: '""',
+                    position: 'absolute',
+                    top: '-22%',
+                    left: '-24%',
+                    width: '135%',
+                    height: '66%',
+                    transform: 'rotate(-16deg)',
                     background: `
-                      radial-gradient(
-                        120% 85% at 85% 8%,
-                        rgba(255, 227, 122, 0.34) 0%,
-                        rgba(242, 169, 24, 0.22) 38%,
-                        transparent 72%
-                      ),
-                      radial-gradient(
-                        95% 75% at 15% 92%,
-                        rgba(110, 62, 10, 0.58) 0%,
-                        rgba(52, 29, 5, 0.42) 48%,
-                        transparent 78%
-                      ),
                       linear-gradient(
-                        158deg,
-                        rgba(7, 46, 26, 0.92) 0%,
-                        rgba(14, 62, 34, 0.78) 38%,
-                        rgba(96, 58, 12, 0.66) 76%,
-                        rgba(34, 19, 4, 0.95) 100%
+                        180deg,
+                        rgba(155, 163, 126, 0.26) 0%,
+                        rgba(61, 77, 43, 0.08) 55%,
+                        transparent 100%
                       )
                     `,
-                    backdropFilter: 'blur(16px)',
-                    WebkitBackdropFilter: 'blur(16px)',
+                    pointerEvents: 'none',
+                    zIndex: 0,
+                  },
 
-                    // Glowing gold-yellow outer rim
-                    border: '1.5px solid rgba(255, 217, 94, 0.85)',
+                  // Top-left specular glint
+                  '&::after': {
+                    content: '""',
+                    position: 'absolute',
+                    top: 10,
+                    left: 12,
+                    width: 48,
+                    height: 15,
+                    borderRadius: '999px',
+                    transform: 'rotate(-36deg)',
+                    background: 'linear-gradient(90deg, rgba(220,224,196,0.82), rgba(155,163,126,0.06))',
+                    filter: 'blur(0.6px)',
+                    pointerEvents: 'none',
+                    zIndex: 2,
+                  },
+
+                  '&:hover': {
+                    transform: 'translateY(-6px)',
+                    borderColor: BRAND.goldBright,
                     boxShadow: `
-                      0 18px 42px rgba(0, 0, 0, 0.58),
-                      0 0 26px rgba(242, 169, 24, 0.22),
-                      inset 0 0 0 1px rgba(255, 241, 179, 0.32),
-                      inset 0 1px 20px rgba(255, 236, 153, 0.2)
+                      0 24px 54px rgba(0, 0, 0, 0.7),
+                      0 0 30px rgba(242, 169, 24, 0.26),
+                      inset 0 0 0 1px rgba(255, 247, 204, 0.42)
                     `,
-                    transition: 'transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease',
-
-                    // Diagonal shiny gold/yellow glass reflection
-                    '&::before': {
-                      content: '""',
-                      position: 'absolute',
-                      top: '-22%',
-                      left: '-24%',
-                      width: '135%',
-                      height: '66%',
-                      transform: 'rotate(-16deg)',
-                      background: `
-                        linear-gradient(
-                          180deg,
-                          rgba(255, 246, 196, 0.28) 0%,
-                          rgba(242, 169, 24, 0.08) 55%,
-                          transparent 100%
-                        )
-                      `,
-                      pointerEvents: 'none',
-                      zIndex: 0,
-                    },
-
-                    // Top-left specular glint
-                    '&::after': {
-                      content: '""',
-                      position: 'absolute',
-                      top: 10,
-                      left: 12,
-                      width: 48,
-                      height: 15,
-                      borderRadius: '999px',
-                      transform: 'rotate(-36deg)',
-                      background: 'linear-gradient(90deg, rgba(255,250,220,0.9), rgba(255,227,122,0.08))',
-                      filter: 'blur(0.6px)',
-                      pointerEvents: 'none',
-                      zIndex: 2,
-                    },
-
-                    '&:hover': {
-                      transform: 'translateY(-6px)',
-                      borderColor: BRAND.goldBright,
-                      boxShadow: `
-                        0 24px 54px rgba(0, 0, 0, 0.68),
-                        0 0 34px rgba(255, 217, 94, 0.35),
-                        inset 0 0 0 1px rgba(255, 247, 204, 0.5)
-                      `,
-                    },
+                  },
+                }}
+              >
+                {/* CARD FOREGROUND */}
+                <Box
+                  sx={{
+                    position: 'relative',
+                    zIndex: 2,
+                    display: 'flex',
+                    flexDirection: 'column',
                   }}
                 >
-                  {/* CARD FOREGROUND */}
-                  <Box
+                  <Typography
+                    component="h3"
                     sx={{
-                      position: 'relative',
-                      zIndex: 2,
-                      display: 'flex',
-                      flexDirection: 'column',
-                      height: '100%',
+                      background: 'linear-gradient(90deg, #FFE885 0%, #F2A918 58%, #FFD257 100%)',
+                      WebkitBackgroundClip: 'text',
+                      WebkitTextFillColor: 'transparent',
+                      fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
+                      fontWeight: 900,
+                      fontSize: { xs: '1.3rem', md: '1.48rem' },
+                      letterSpacing: '0.03em',
+                      textTransform: 'uppercase',
+                      mb: 1.8,
                     }}
                   >
-                    {/* ICON BOX */}
-                    <Box
-                      sx={{
-                        width: 68,
-                        height: 68,
-                        borderRadius: '16px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        background: `
-                          linear-gradient(
-                            155deg,
-                            rgba(255, 232, 138, 0.34) 0%,
-                            rgba(161, 102, 12, 0.42) 52%,
-                            rgba(8, 38, 22, 0.92) 100%
-                          )
-                        `,
-                        border: '1.5px solid rgba(255, 224, 115, 0.92)',
-                        boxShadow: `
-                          0 0 20px rgba(242, 169, 24, 0.28),
-                          inset 0 1px 8px rgba(255, 248, 214, 0.42)
-                        `,
-                        mb: 3,
-                      }}
-                    >
-                      <Icon
-                        sx={{
-                          color: BRAND.goldBright,
-                          fontSize: '2.35rem',
-                          filter: 'drop-shadow(0 0 8px rgba(255, 224, 115, 0.45))',
-                        }}
-                      />
-                    </Box>
+                    {item.title}
+                  </Typography>
 
-                    {/* HEADING */}
-                    <Typography
-                      component="h3"
-                      sx={{
-                        background: 'linear-gradient(90deg, #FFE885 0%, #F2A918 58%, #FFD257 100%)',
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                        fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-                        fontWeight: 900,
-                        fontSize: { xs: '1.25rem', md: '1.42rem' },
-                        letterSpacing: '0.03em',
-                        textTransform: 'uppercase',
-                        mb: 1.75,
-                      }}
-                    >
-                      {item.title}
-                    </Typography>
-
-                    {/* BODY COPY */}
-                    <Typography
-                      sx={{
-                        color: BRAND.light,
-                        fontSize: { xs: '0.94rem', md: '1rem' },
-                        lineHeight: 1.62,
-                        fontWeight: 400,
-                        opacity: 0.96,
-                        textShadow: '0 1px 10px rgba(0, 0, 0, 0.45)',
-                      }}
-                    >
-                      {item.content}
-                    </Typography>
-                  </Box>
-
-                  {/* BOTTOM WAVE */}
-                  <CardBottomWave uid={item.id} />
+                  <Typography
+                    sx={{
+                      color: BRAND.light,
+                      fontSize: { xs: '0.96rem', md: '1.02rem' },
+                      lineHeight: 1.66,
+                      fontWeight: 400,
+                      opacity: 0.96,
+                      textShadow: '0 1px 10px rgba(0, 0, 0, 0.5)',
+                    }}
+                  >
+                    {item.content}
+                  </Typography>
                 </Box>
-              </motion.div>
-            );
-          })}
+
+                {/* BOTTOM WAVE */}
+                <CardBottomWave uid={item.id} />
+              </Box>
+            </motion.div>
+          ))}
         </Box>
       </Container>
     </Box>
