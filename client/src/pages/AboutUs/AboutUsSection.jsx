@@ -287,7 +287,7 @@ const AboutUsSection = ({ onCardClick }) => {
                 lineHeight: 1,
               }}
             >
-              Discover Golden Generation
+              Discover Golden Generation DT SACCO
             </Typography>
           </Box>
 
