@@ -174,41 +174,55 @@ const CardBottomWave = ({ uid }) => (
     }}
   >
     <defs>
-      <linearGradient id={`waveGoldBrown-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stopColor="#3B2105" stopOpacity="0.92" />
-        <stop offset="32%" stopColor="#FFE680" stopOpacity="0.98" />
-        <stop offset="68%" stopColor="#E69A10" stopOpacity="0.92" />
-        <stop offset="100%" stopColor="#4E2B06" stopOpacity="0.65" />
+      {/* SACCO brand green: deep foundation with the official primary green */}
+      <linearGradient id={`waveGreen-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#02150D" />
+        <stop offset="50%" stopColor="#1F4F2E" />
+        <stop offset="100%" stopColor="#02150D" />
       </linearGradient>
 
-      <linearGradient id={`waveYellowSub-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stopColor="#FFF0A8" stopOpacity="0.18" />
-        <stop offset="55%" stopColor="#FFF2B2" stopOpacity="0.72" />
-        <stop offset="100%" stopColor="#8A5208" stopOpacity="0.25" />
+      {/* SACCO brand gold: dark gold, primary gold and bright gold */}
+      <linearGradient id={`waveGold-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#B57206" />
+        <stop offset="35%" stopColor="#F2A918" />
+        <stop offset="55%" stopColor="#FFE37A" />
+        <stop offset="75%" stopColor="#F2A918" />
+        <stop offset="100%" stopColor="#B57206" />
       </linearGradient>
 
-      <radialGradient id={`bottomSpark-${uid}`} cx="50%" cy="98%" r="52%">
-        <stop offset="0%" stopColor="#FFF7CC" stopOpacity="0.95" />
-        <stop offset="48%" stopColor="#F2A918" stopOpacity="0.38" />
-        <stop offset="100%" stopColor="#3B2105" stopOpacity="0" />
+      <radialGradient id={`bottomSpark-${uid}`} cx="50%" cy="100%" r="55%">
+        <stop offset="0%" stopColor="#FFE37A" stopOpacity="0.65" />
+        <stop offset="50%" stopColor="#F2A918" stopOpacity="0.25" />
+        <stop offset="100%" stopColor="#B57206" stopOpacity="0" />
       </radialGradient>
     </defs>
 
+    {/* Deep brand-green foundation wave */}
     <path
-      d="M0 56 C105 88 225 46 420 82 L420 96 L0 96 Z"
-      fill={`url(#waveYellowSub-${uid})`}
+      d="M0 40 C95 75 190 82 285 52 C345 32 390 42 420 53 L420 96 L0 96 Z"
+      fill={`url(#waveGreen-${uid})`}
     />
 
+    {/* Main flowing gold wave */}
     <path
-      d="M0 44 C82 96 196 86 305 56 C355 42 392 48 420 62 L420 96 L0 96 Z"
-      fill={`url(#waveGoldBrown-${uid})`}
+      d="M0 62 C90 95 190 91 285 65 C345 46 385 53 420 66 L420 96 L0 96 Z"
+      fill={`url(#waveGold-${uid})`}
+    />
+
+    {/* Subtle bright-gold finishing line */}
+    <path
+      d="M0 62 C90 95 190 91 285 65 C345 46 385 53 420 66"
+      fill="none"
+      stroke="#FFE37A"
+      strokeOpacity="0.55"
+      strokeWidth="1.5"
     />
 
     <ellipse
       cx="220"
-      cy="95"
+      cy="96"
       rx="175"
-      ry="11"
+      ry="12"
       fill={`url(#bottomSpark-${uid})`}
     />
   </Box>
