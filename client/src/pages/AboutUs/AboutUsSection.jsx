@@ -357,11 +357,11 @@ const AboutUsSection = ({ onCardClick }) => {
                 onKeyDown={
                   onCardClick
                     ? (e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          onCardClick(item);
-                        }
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onCardClick(item);
                       }
+                    }
                     : undefined
                 }
                 sx={{
@@ -448,9 +448,7 @@ const AboutUsSection = ({ onCardClick }) => {
                   <Typography
                     component="h3"
                     sx={{
-                      background: 'linear-gradient(90deg, #FFE885 0%, #F2A918 58%, #FFD257 100%)',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
+                      color: BRAND.gold, // #F2A918
                       fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
                       fontWeight: 900,
                       fontSize: { xs: '1.3rem', md: '1.48rem' },
